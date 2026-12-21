@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奧術遊戲大廳 | 3D 奇幻網頁遊戲中心</title>
+    <!-- 引入 Tailwind CSS 與 Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: radial-gradient(circle at top center, #1e1b4b 0%, #0f1226 55%, #070812 100%);
+            color: #f1f5f9;
+            font-family: 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-fantasy {
+            font-family: 'Cinzel', 'Noto Sans TC', serif;
+        }
+        /* 背景微光星空粒子畫布 */
+        #bg-stars {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* 奇幻玻璃擬態卡片 */
+        .fantasy-card {
+            background: linear-gradient(145deg, rgba(28, 33, 60, 0.72), rgba(12, 15, 30, 0.88));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(56, 189, 248, 0.06);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fantasy-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 208, 97, 0.7);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+        /* 金色發光按鈕 */
+        .btn-gold {
+            background: linear-gradient(180deg, #f5d061 0%, #c89116 100%);
+            color: #1a1204;
+            border: 1px solid #fff3b0;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.2s ease;
+        }
+        .btn-gold:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 22px rgba(245, 208, 97, 0.75);
+        }
+        .text-gold-glow {
+            color: #fde68a;
+            text-shadow: 0 0 16px rgba(245, 158, 11, 0.65);
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- 動態星空背景 -->
+    <canvas id="bg-stars"></canvas>
+
+    <!-- 頂部導覽列 -->
+    <header class="relative z-10 border-b border-amber-400/20 bg-slate-950/50 backdrop-blur-md sticky top-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.3)] group-hover:scale-105 transition">
+                    <svg class="w-6 h-6 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L4 9l8 13 8-13-8-7zm0 3.2L16.6 9 12 16.4 7.4 9 12 5.2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="text-lg font-black text-gold-glow font-fantasy leading-tight tracking-wider">ARCANE HUB</div>
+                    <div class="text-[11px] text-sky-300/80 tracking-widest">3D 奇幻遊戲大廳</div>
+                </div>
+            </a>
+
+            <!-- 搜尋與狀態 -->
+            <div class="hidden sm:flex items-center gap-3">
+                <div class="relative">
+                    <input id="search-input" type="text" placeholder="搜尋遊戲..."
+                        class="bg-slate-900/80 border border-slate-700 focus:border-amber-400/70 rounded-xl pl-9 pr-4 py-1.5 text-sm text-slate-100 placeholder-slate-400 outline-none w-48 md:w-60 transition">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+
+        <!-- Hero 歡迎區塊 -->
+        <section class="text-center mb-12 md:mb-16">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold tracking-widest mb-4">
+                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                純前端 THREE.JS 3D 遊戲合集
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-gold-glow font-fantasy tracking-wider mb-4">
+                奧術秘境遊戲庫
+            </h1>
+            <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                這裡收錄了所有獨立打造的 3D 網頁小遊戲，免下載、免安裝，點擊即可在瀏覽器中立即展開奇幻冒險。
+            </p>
+        </section>
+
+        <!-- 分類篩選列 -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div id="category-tabs" class="flex flex-wrap gap-2">
+                <button data-cat="all" class="tab-btn active px-4 py-2 rounded-xl text-sm font-bold bg-amber-500/25 border border-amber-400/60 text-amber-200 transition cursor-pointer">
+                    全部遊戲
+                </button>
+                <button data-cat="parkour" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800/70 border border-slate-700 text-slate-300 hover:border-amber-400/40 transition cursor-pointer">
+                    跑酷動作
+                </button>
+                <button data-cat="adventure" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800/70 border border-slate-700 text-slate-300 hover:border-amber-400/40 transition cursor-pointer">
+                    奇幻冒險
+                </button>
+                <button data-cat="coming" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-800/70 border border-slate-700 text-slate-300 hover:border-amber-400/40 transition cursor-pointer">
+                    即將推出
+                </button>
+            </div>
+            <div class="text-xs text-slate-400">
+                共 <span id="game-count" class="text-amber-300 font-bold">0</span> 款遊戲
+            </div>
+        </div>
+
+        <!-- 遊戲卡片網格 -->
+        <section id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 由 JavaScript 動態渲染遊戲清單 -->
+        </section>
+
+        <!-- 擴充說明提示框（方便開發者自己加遊戲） -->
+        <section class="mt-14 fantasy-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <h3 class="text-lg font-bold text-amber-200 mb-1 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    如何新增更多遊戲？
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    只要在 <code class="px-1.5 py-0.5 rounded bg-black/50 text-sky-300 text-xs">3d_games_index.html</code> 檔案底部的
+                    <code class="px-1.5 py-0.5 rounded bg-black/50 text-amber-300 text-xs">GAMES</code> 陣列中新增一筆物件（設定標題、網址連結與分類），首頁就會自動產生漂亮的卡片。
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="relative z-10 border-t border-slate-800/80 py-8 mt-12 text-center text-xs text-slate-500">
+        <p>© 2026 奧術秘境 3D 遊戲大廳 • Powered by Three.js &amp; Tailwind CSS</p>
+    </footer>
+
+    <script>
+        /**
+         * =====================================================
+         * 遊戲清單設定區（未來新增遊戲只要在這裡加一筆即可！）
+         * =====================================================
+         */
+        const GAMES = [
+            {
+                id: 'arcane-run',
+                title: '奧術秘境：3D西幻跑酷',
+                subtitle: 'Arcane Run: 3D Fantasy Parkour',
+                description: '穿梭在懸浮的符文古道上，閃避黑曜石巨柱、躍過熔岩矮牆並翻滾穿過封印咒門，收集魔力水晶挑戰最高紀錄。',
+                url: './index.html', // <-- 請將原本跑酷遊戲的檔名填在這裡（例如 arcane_run.html）
+                category: 'parkour',
+                tags: ['3D', '跑酷', '西幻', '音效'],
+                status: 'ready', // 'ready' = 可遊玩, 'coming' = 開發中
+                gradient: 'from-indigo-600/40 via-purple-700/30 to-sky-600/30',
+                icon: `<path d="M12 2L4 9l8 13 8-13-8-7zm0 3.2L16.6 9 12 16.4 7.4 9 12 5.2z"/>`
+            },
+            {
+                id: 'dragon-arena',
+                title: '龍裔競技場（籌備中）',
+                subtitle: 'Dragonborn Arena 3D',
+                description: '預計加入的 3D 動作對戰遊戲，在火山浮島上對抗波次來襲的魔像與暗影生物。',
+                url: '#',
+                category: 'adventure',
+                tags: ['3D', '動作', '即將推出'],
+                status: 'coming',
+                gradient: 'from-amber-600/30 via-red-800/30 to-slate-800/40',
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>`,
+                strokeIcon: true
+            },
+            {
+                id: 'sky-islands',
+                title: '浮空島鍊金術（籌備中）',
+                subtitle: 'Sky Islands Alchemy',
+                description: '自由探索漂浮於雲海之上的奇幻島嶼，收集稀有元素並建造屬於你的魔法塔。',
+                url: '#',
+                category: 'coming',
+                tags: ['3D', '探索', '即將推出'],
+                status: 'coming',
+                gradient: 'from-emerald-600/30 via-teal-800/30 to-slate-800/40',
+                icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>`,
+                strokeIcon: true
+            }
+        ];
+
+        const gridEl = document.getElementById('games-grid');
+        const countEl = document.getElementById('game-count');
+        const searchInput = document.getElementById('search-input');
+        let activeCategory = 'all';
+
+        // 渲染遊戲卡片
+        function renderGames() {
+            const keyword = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            const filtered = GAMES.filter(game => {
+                const matchCat =
+                    activeCategory === 'all' ||
+                    (activeCategory === 'coming' ? game.status === 'coming' : game.category === activeCategory);
+                const matchKey =
+                    !keyword ||
+                    game.title.toLowerCase().includes(keyword) ||
+                    game.subtitle.toLowerCase().includes(keyword) ||
+                    game.description.toLowerCase().includes(keyword) ||
+                    game.tags.some(t => t.toLowerCase().includes(keyword));
+                return matchCat && matchKey;
+            });
+
+            countEl.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                gridEl.innerHTML = `
+                    <div class="col-span-full text-center py-16 fantasy-card rounded-3xl">
+                        <p class="text-slate-400 text-sm">找不到符合條件的遊戲，試試其他關鍵字吧！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            gridEl.innerHTML = filtered.map(game => {
+                const isReady = game.status === 'ready';
+                const bestScore = game.id === 'arcane-run' ? parseInt(localStorage.getItem('arcane_run_best') || '0', 10) : 0;
+
+                return `
+                    <article class="fantasy-card rounded-3xl overflow-hidden flex flex-col">
+                        <!-- 視覺封面區 -->
+                        <div class="relative h-44 bg-gradient-to-br ${game.gradient} flex items-center justify-center border-b border-white/10">
+                            <div class="w-16 h-16 rounded-2xl bg-black/35 border border-amber-300/40 flex items-center justify-center shadow-[0_0_24px_rgba(245,158,11,0.3)]">
+                                <svg class="w-9 h-9 text-amber-300" ${game.strokeIcon ? 'fill="none" stroke="currentColor" stroke-width="1.8"' : 'fill="currentColor"'} viewBox="0 0 24 24">
+                                    ${game.icon}
+                                </svg>
+                            </div>
+                            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wider ${isReady ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-slate-800/80 text-slate-300 border border-slate-600'}">
+                                ${isReady ? '可遊玩' : '籌備中'}
+                            </span>
+                            ${bestScore > 0 ? `
+                                <span class="absolute bottom-3 left-3.5 px-2.5 py-1 rounded-lg bg-black/50 border border-amber-400/30 text-[11px] text-amber-200 font-bold">
+                                    最高紀錄：${bestScore}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- 卡片文字內容 -->
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex flex-wrap gap-1.5 mb-3">
+                                ${game.tags.map(tag => `<span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] text-sky-200/90">${tag}</span>`).join('')}
+                            </div>
+                            <h2 class="text-xl font-black text-amber-100 mb-1 tracking-wide">${game.title}</h2>
+                            <div class="text-xs text-slate-400 font-fantasy mb-3">${game.subtitle}</div>
+                            <p class="text-sm text-slate-300/90 leading-relaxed mb-6 flex-1">${game.description}</p>
+
+                            ${isReady ? `
+                                <a href="${game.url}" class="btn-gold w-full py-3 rounded-2xl text-center font-black tracking-widest text-sm block">
+                                    立即開始遊玩
+                                </a>
+                            ` : `
+                                <button disabled class="w-full py-3 rounded-2xl text-center font-bold tracking-widest text-sm bg-slate-800/70 text-slate-500 border border-slate-700/70 cursor-not-allowed">
+                                    敬請期待
+                                </button>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 分類按鈕切換
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-amber-500/25', 'border-amber-400/60', 'text-amber-200');
+                    b.classList.add('bg-slate-800/70', 'border-slate-700', 'text-slate-300');
+                });
+                btn.classList.add('active', 'bg-amber-500/25', 'border-amber-400/60', 'text-amber-200');
+                btn.classList.remove('bg-slate-800/70', 'border-slate-700', 'text-slate-300');
+                activeCategory = btn.dataset.cat;
+                renderGames();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', renderGames);
+        }
+
+        // 動態星空背景動畫
+        function initStars() {
+            const canvas = document.getElementById('bg-stars');
+            const ctx = canvas.getContext('2d');
+            let width, height, stars = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                stars = Array.from({ length: 90 }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.4 + 0.4,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                stars.forEach(s => {
+                    s.alpha += s.speed;
+                    const opacity = (Math.sin(s.alpha) + 1) * 0.35 + 0.1;
+                    ctx.fillStyle = `rgba(186, 230, 253, ${opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        }
+
+        window.onload = () => {
+            initStars();
+            renderGames();
+        };
+    </script>
+</body>
+</html>
