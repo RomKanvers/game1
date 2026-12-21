@@ -74,6 +74,17 @@
         .animate-float {
             animation: floatSlow 3s ease-in-out infinite;
         }
+
+        /* AI sprite hint widget */
+        #sprite-hint-button{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(216,181,109,.52);border-radius:13px;background:linear-gradient(145deg,rgba(45,34,31,.96),rgba(16,14,18,.96));color:#f1d99a;box-shadow:0 5px 20px #0007, inset 0 0 12px #d8b56d12;transition:transform .2s,border-color .2s,box-shadow .2s}
+        #sprite-hint-button:hover{transform:translateY(-2px);border-color:#f1d99a;box-shadow:0 0 18px #d8b56d33}
+        #sprite-hint-panel{position:fixed;top:76px;right:18px;width:min(310px,calc(100vw - 36px));z-index:25;display:none;color:#f5ead5}
+        #sprite-hint-panel.open{display:block;animation:hintAppear .18s ease-out}
+        @keyframes hintAppear{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+        .sprite-avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid #d8b56d88;border-radius:50%;background:radial-gradient(circle at 35% 30%,#80633c,#241b1b 72%);color:#f5d98f;font-size:19px;box-shadow:0 0 16px #d8b56d30}
+        #sprite-hint-text{font-size:12px;line-height:1.85;color:#d8cbb7;user-select:text;-webkit-user-select:text}
+        #sprite-hint-close{color:#b9aeb0;font-size:18px;line-height:1;padding:2px 5px}
+        #sprite-hint-close:hover{color:#f1d99a}
     </style>
 </head>
 <body>
@@ -108,6 +119,14 @@
 
         <!-- 右上：速度與音效切換 -->
         <div class="flex items-center gap-3 pointer-events-auto">
+
+            <button id="sprite-hint-button" title="向小精靈尋求提示" aria-label="向小精靈尋求提示" aria-expanded="false">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18h6M10 22h4M8.2 14.5A6.5 6.5 0 1 1 15.8 14.5c-.9.7-1.3 1.5-1.5 2.5h-4.6c-.2-1-.6-1.8-1.5-2.5Z"/>
+                    <path d="M12 2v1.5M4.9 5l1.1 1.1M19.1 5 18 6.1"/>
+                </svg>
+            </button>
+
             <div class="fantasy-panel rounded-2xl px-4 py-2 text-right hidden sm:block">
                 <div class="text-xs text-purple-200/70 font-bold tracking-wider">奧術加速</div>
                 <div id="speed-display" class="text-lg font-bold text-purple-300 font-fantasy">1.0x</div>
@@ -123,6 +142,24 @@
             </button>
         </div>
     </div>
+
+
+    <!-- 隨身小精靈提示 -->
+    <section id="sprite-hint-panel" class="fantasy-panel rounded-2xl p-4" aria-live="polite" aria-label="小精靈提示">
+        <div class="flex items-center gap-3 mb-3">
+            <div class="sprite-avatar" aria-hidden="true">✧</div>
+            <div class="flex-1">
+                <div class="text-arcane-glow font-fantasy text-xs tracking-widest">LUMI · 小精靈</div>
+                <div class="text-[10px] text-stone-400">你的符文古道嚮導</div>
+            </div>
+            <button id="sprite-hint-close" aria-label="關閉提示">×</button>
+        </div>
+        <p id="sprite-hint-text">旅人，點亮燈火，我便為你指引前路。</p>
+        <div class="mt-3 pt-3 border-t border-amber-200/10 flex items-center justify-between">
+            <span id="sprite-hint-status" class="text-[9px] tracking-wider text-stone-500">FIELD GUIDE</span>
+            <button id="sprite-hint-refresh" class="text-[10px] tracking-wider text-amber-200 hover:text-amber-100">再給我一個提示 ↻</button>
+        </div>
+    </section>
 
     <!-- 手機/平板虛擬操控提示（僅在底部顯示簡潔按鈕方便單手或滑鼠點擊） -->
     <div id="touch-controls" class="fixed bottom-6 left-0 w-full px-6 z-10 hidden flex justify-between items-center pointer-events-none">
@@ -798,6 +835,57 @@
             document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted);
             document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted);
         });
+
+        // 小精靈的即時遊戲提示（本機狀態判讀；AI 連線需設定安全後端）
+        const spriteHintPanel = document.getElementById('sprite-hint-panel');
+        const spriteHintText = document.getElementById('sprite-hint-text');
+        const spriteHintStatus = document.getElementById('sprite-hint-status');
+        const spriteHintButton = document.getElementById('sprite-hint-button');
+        let spriteHintIndex = 0;
+
+        function getSpriteHint() {
+            if (gameState === 'START') return '先熟悉三條跑道：← → 或 A、D 可以左右移動；↑、W、空白鍵跳躍；↓ 或 S 滑行。遇到障礙時，記得先看清它的高度。';
+            if (gameState === 'GAMEOVER') return '別氣餒，勇敢的旅人！回想剛才撞上的障礙：高聳的石柱要跳過，橫在頭頂的符文門要滑行，擋住道路的障礙則要換道避開。';
+            const upcoming = obstacles.filter(o => o.position.z < -1 && o.position.z > -22).sort((a,b) => b.position.z-a.position.z)[0];
+            if (upcoming) {
+                const distance = Math.abs(upcoming.position.z);
+                const kind = upcoming.userData.type;
+                if (kind === 'high') return distance < 8 ? '前方的石柱已經很近了！立刻跳躍，或切換到旁邊的跑道。不要等到最後一刻。';
+                if (kind === 'overhead') return distance < 8 ? '注意頭頂的符文橫梁！按下 ↓ 或 S 滑行通過，太早起身也可能撞上。' : '前方有低矮的符文橫梁，準備好按 ↓ 或 S 滑行吧。';
+                if (kind === 'low') return distance < 8 ? '地面障礙逼近！跳起來越過它，或迅速切換跑道。' : '前方路面有障礙，記得跳躍或換道，不要硬闖。';
+            }
+            if (isJumping) return '你正在空中！落地前先觀察下一個障礙，必要時落地後立即換道。';
+            if (isSliding) return '保持低姿態通過障礙，滑行時間有限，通過後準備恢復奔跑。';
+            if (speed > 46) return '現在速度很快！提前判斷障礙、減少不必要的換道，看到空檔再移動會更安全。';
+            if (crystals < 3) return '水晶能增加收集紀錄，但安全比貪心更重要。只有在路線安全時才改變跑道去收集。';
+            if (score > 1500) return '你已經跑得很遠了！保持節奏，提早觀察遠方障礙，避免連續急切跑道。';
+            const general = [
+                '三條跑道可以靈活切換。先確保前方路線安全，再決定是否追逐水晶。',
+                '高障礙要跳過，低矮橫梁要滑行，正面擋路的障礙則可以換道避開。',
+                '跳躍不必太早；接近障礙再起跳，能讓你更穩定地落在安全路段。',
+                '別只盯著角色腳下！把視線稍微放遠，預留反應時間，會更容易避開障礙。'
+            ];
+            const tip = general[spriteHintIndex % general.length];
+            spriteHintIndex++;
+            return tip;
+        }
+        function showSpriteHint() {
+            spriteHintText.textContent = getSpriteHint();
+            spriteHintStatus.textContent = gameState === 'PLAYING' ? 'ADVENTURE GUIDE · LIVE' : 'TRAVELER GUIDE';
+            spriteHintPanel.classList.add('open');
+            spriteHintButton.setAttribute('aria-expanded','true');
+        }
+        function closeSpriteHint() {
+            spriteHintPanel.classList.remove('open');
+            spriteHintButton.setAttribute('aria-expanded','false');
+        }
+        spriteHintButton.addEventListener('click', () => {
+            if (spriteHintPanel.classList.contains('open')) closeSpriteHint();
+            else showSpriteHint();
+        });
+        document.getElementById('sprite-hint-close').addEventListener('click', closeSpriteHint);
+        document.getElementById('sprite-hint-refresh').addEventListener('click', showSpriteHint);
+
         document.getElementById('best-score-start').textContent = bestScore;
 
         // --- 主動畫迴圈 ---
