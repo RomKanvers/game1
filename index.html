@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100e12">
+<meta name="description" content="踏入 The Realm 奇幻遊戲王國，探索獨立打造的網頁小遊戲。">
+<title>THE REALM｜奇幻遊戲王國</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100e12;--panel:#19161b;--gold:#d8b56d;--gold2:#f1d99a;--muted:#b9aeb0;--line:rgba(216,181,109,.25);--wine:#572b37}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#f6efe5;background:radial-gradient(ellipse at 50% -15%,#49313a 0%,#211a22 34%,var(--bg) 72%);font-family:"Noto Sans TC",sans-serif;min-height:100vh;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.65}
+.site-header,.hero,main,footer{position:relative;z-index:1}.site-header{height:76px;border-bottom:1px solid var(--line);background:rgba(15,13,17,.72);backdrop-filter:blur(14px)}.nav{max-width:1120px;height:100%;margin:auto;padding:0 26px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.crest{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2);transform:rotate(45deg);box-shadow:0 0 22px #d8b56d22}.crest span{transform:rotate(-45deg);font-family:Cinzel,serif;font-size:22px}.brand-name{font:700 19px Cinzel,serif;letter-spacing:3px;color:var(--gold2)}.brand-sub{font-size:10px;letter-spacing:2px;color:#b9aeb0;margin-top:2px}.nav-link{font-size:12px;letter-spacing:1.5px;color:#c9bdba}.nav-link:hover{color:var(--gold2)}
+.hero{max-width:1120px;margin:auto;padding:92px 26px 64px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);font-size:11px;letter-spacing:3px;border:1px solid var(--line);background:#171319a8;border-radius:30px;padding:9px 16px}.eyebrow:before,.eyebrow:after{content:"✦";font-size:10px;color:var(--gold)}h1{font:600 clamp(43px,8vw,78px)/1.12 Cinzel,serif;letter-spacing:5px;margin:26px 0 12px;color:#f3dfb2;text-shadow:0 4px 30px #d8b56d2e}.hero-cn{font-size:clamp(16px,2vw,21px);letter-spacing:8px;color:#d9c9b4;margin-bottom:22px}.hero p{max-width:620px;margin:0 auto;color:#bdb2b0;line-height:2;font-size:14px}.ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:34px auto 0;color:var(--gold)}.ornament:before,.ornament:after{content:"";height:1px;width:90px;background:linear-gradient(90deg,transparent,var(--gold))}.ornament:after{transform:rotate(180deg)}
+main{max-width:1120px;margin:auto;padding:8px 26px 86px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 22px}.section-kicker{font:600 11px Cinzel,serif;letter-spacing:3px;color:var(--gold)}h2{font:600 25px Cinzel,"Noto Sans TC",serif;letter-spacing:2px;margin:7px 0 0;color:#f0e5d2}.section-note{font-size:12px;color:#9f9294}.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.game-card{position:relative;overflow:hidden;min-height:330px;border:1px solid var(--line);background:linear-gradient(145deg,#28202a,#171419 72%);box-shadow:0 18px 45px #0005;transition:transform .3s,border-color .3s,box-shadow .3s}.game-card:hover{transform:translateY(-6px);border-color:#d8b56d99;box-shadow:0 22px 55px #0008,0 0 28px #d8b56d12}.art{height:170px;position:relative;overflow:hidden;background:linear-gradient(130deg,#2b263b,#171b2b 50%,#4b3035)}.art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#e4c47c38,transparent 28%),linear-gradient(0deg,#171419 0%,transparent 60%)}.art.run{background:linear-gradient(135deg,#1b2941,#333052 48%,#6b4350)}.art.run:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #b9d9e766;transform:rotate(45deg);left:calc(50% - 90px);top:36px;box-shadow:0 0 35px #8ac9ff33,inset 0 0 30px #8ac9ff22}.art.lobby{background:linear-gradient(135deg,#49303b,#25202b 55%,#87613b)}.art.lobby:after{content:"";position:absolute;left:50%;top:20px;width:100px;height:140px;transform:translateX(-50%);border:2px solid #d8b56d88;border-bottom:0;border-radius:60px 60px 0 0;box-shadow:0 0 35px #d8b56d33}.sigil{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);font:50px Cinzel,serif;color:#f0d79b;text-shadow:0 0 24px #f0d79b99}.card-body{padding:23px 25px 25px}.tag{font-size:10px;letter-spacing:1.5px;color:var(--gold2);border:1px solid var(--line);padding:5px 9px;display:inline-block}.card-body h3{font-size:20px;margin:13px 0 5px;color:#f1e4d0}.subtitle{font:11px Cinzel,serif;letter-spacing:1.4px;color:#a99b9d}.card-body p{font-size:12px;line-height:1.9;color:#b9aeb0;min-height:46px;margin:13px 0 20px}.enter{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff17;padding-top:15px;color:var(--gold2);font-size:12px;letter-spacing:1.5px}.enter span:last-child{font-size:20px;transition:transform .2s}.game-card:hover .enter span:last-child{transform:translateX(5px)}
+.notice{margin-top:28px;padding:23px 25px;border:1px solid #ffffff18;background:#171419aa;display:flex;align-items:center;gap:17px}.notice-icon{font:27px Cinzel,serif;color:var(--gold)}.notice strong{display:block;font-size:13px;color:#e8d8bb;margin-bottom:5px}.notice p{margin:0;font-size:12px;line-height:1.8;color:#a99fa0}.notice code{color:var(--gold2);font-size:11px}
+footer{border-top:1px solid var(--line);text-align:center;padding:28px 20px 34px;color:#82777b;font-size:10px;letter-spacing:1.5px}footer .foot-title{font:600 14px Cinzel,serif;color:#c6a96c;letter-spacing:3px;margin-bottom:8px}
+@media(max-width:700px){.hero{padding:70px 20px 48px}.game-grid{grid-template-columns:1fr}.game-card{min-height:0}.art{height:155px}.section-head{align-items:start;flex-direction:column;gap:7px}.nav{padding:0 18px}.nav-link{display:none}main{padding-left:18px;padding-right:18px}.hero-cn{letter-spacing:5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="site-header"><nav class="nav"><a class="brand" href="./index.html" aria-label="The Realm 首頁"><div class="crest"><span>R</span></div><div><div class="brand-name">THE REALM</div><div class="brand-sub">A KINGDOM OF GAMES</div></div></a><a class="nav-link" href="#worlds">探索遊戲　✦　ENTER THE REALM</a></nav></header>
+<section class="hero">
+<div class="eyebrow">A PORTAL TO OTHER WORLDS</div>
+<h1>THE REALM</h1>
+<div class="hero-cn">奇 幻 遊 戲 王 國</div>
+<p>旅人，歡迎來到王國的邊境。古老的魔法仍在大地間流動，未知的冒險正等待被書寫。選擇你的旅程，踏入下一個世界。</p>
+<div class="ornament">✧</div>
+</section>
+<main id="worlds">
+<div class="section-head"><div><div class="section-kicker">CHOOSE YOUR DESTINY</div><h2>冒險者的傳送門</h2></div><div class="section-note">選擇一座傳送門，開始你的冒險。</div></div>
+<div class="game-grid">
+<a class="game-card" href="./fantasy_game_index.html">
+<div class="art lobby"><div class="sigil">✧</div></div>
+<div class="card-body"><span class="tag">THE GAME ARCHIVE</span><h3>奧術秘境遊戲庫</h3><div class="subtitle">ARCANE GAME ARCHIVE</div><p>探索王國收藏的遊戲世界，從奇幻冒險到各式獨立小品，尋找下一場挑戰。</p><div class="enter"><span>進入遊戲大廳</span><span>⟶</span></div></div>
+</a>
+<a class="game-card" href="./3d_games_index.html">
+<div class="art run"><div class="sigil">ᛟ</div></div>
+<div class="card-body"><span class="tag">3D ACTION · PARKOUR</span><h3>奧術秘境：符文古道</h3><div class="subtitle">ARCANE RUN · 3D FANTASY</div><p>奔越漂浮於星夜之中的符文古道，閃避障礙、收集魔力水晶，挑戰你的極限。</p><div class="enter"><span>立即進入挑戰</span><span>⟶</span></div></div>
+</a>
+</div>
+<div class="notice"><div class="notice-icon">⚜</div><div><strong>王國仍在擴張，新的傳送門將陸續開啟。</strong><p>這裡是所有小遊戲的共同入口。未來新增遊戲時，只需將新遊戲頁面放入 Repository，並在此首頁新增一座傳送門即可。</p></div></div>
+</main>
+<footer><div class="foot-title">THE REALM</div><div>AN EVER-EXPANDING WORLD OF ADVENTURE</div><div style="margin-top:12px">© 2026 THE REALM · POWERED BY GITHUB PAGES</div></footer>
+<script>
+(()=>{const c=document.getElementById('stars'),x=c.getContext('2d');let w,h,stars=[];function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(130,Math.floor(w*h/8500))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+.25,a:Math.random()*6.28,s:.003+Math.random()*.009}))}function draw(){x.clearRect(0,0,w,h);for(const p of stars){p.a+=p.s;const alpha=.18+(Math.sin(p.a)+1)*.28;x.fillStyle='rgba(240,218,171,'+alpha+')';x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()}requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw()})();
+</script>
+</body>
+</html>
